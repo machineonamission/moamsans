@@ -6,6 +6,8 @@ import math
 from glyphs import lower_letters, upper_letters
 from structs import *
 
+css = open("Moam Sans/moamsans.css", "w+")
+
 for weight, weight_name in [
     (100, "Thin"),
     (200, "Extra-Light"),
@@ -356,7 +358,14 @@ for weight, weight_name in [
     if not os.path.exists("Moam Sans"):
         os.makedirs("Moam Sans")
     font.generate(f"MoaM Sans/{font.fontname}.otf")
+    css.write(f"""@font-face {{
+    font-family: '{font.familyname}';
+    font-style: normal;
+    font-weight: {weight};
+    src: url(./{font.fontname}.otf) format('otf');
+}}
 
+""")
 
     proj_name = f"MoaM Sans/{font.fontname}.sfd"
     font.save(proj_name)
@@ -366,3 +375,6 @@ for weight, weight_name in [
 
             subprocess.Popen([r"C:\Program Files (x86)\FontForgeBuilds\bin\fontforge.exe", proj_name],
                              start_new_session=True)
+
+
+css.close()
