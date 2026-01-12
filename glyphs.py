@@ -141,13 +141,11 @@ lower_letters = {
     ]),
     'o': Letter([
         Line([
-            # technically i dont support starting or ending with curves, so evil hack
-            Point(0, 1),
             Point(0, 2, True),
             Point(2, 2, True),
             Point(2, 0, True),
             Point(0, 0, True),
-            Point(0, 1),
+            Point(0, 2, True),
         ]),
     ]),
     'p': Letter([
@@ -484,34 +482,33 @@ lower_letters = {
         Line([
             Point(0, 0),
             Point(2.5, 0, True),
-            Point(2.5, 1, True),
-            Point(0, 1, True),
-            Point(0, 2, True),
-            Point(2.5, 2),
+
+            Point(2.5, 1.25, True),
+            Point(0, 1.25, True),
+
+            Point(0, 2.5, True),
+            Point(2.5, 2.5),
         ]),
         Line([
-            Point(1.25, -1),
+            Point(1.25, -0.5),
             Point(1.25, 3),
         ]),
     ]),
     '%': Letter([
         Line([
-            Point(0, 2.5),
             Point(0, 3, True),
             Point(1, 3, True),
             Point(1, 2, True),
             Point(0, 2, True),
-            Point(0, 2.5),
+            Point(0, 3, True),
 
         ], restrictive_trim_end=True, restrictive_trim_start=True),
         Line([
-            Point(2, 0.5),
             Point(2, 1, True),
             Point(3, 1, True),
             Point(3, 0, True),
             Point(2, 0, True),
-            Point(2, 0.5),
-
+            Point(2, 1, True),
         ], restrictive_trim_end=True, restrictive_trim_start=True),
         Line([
             Point(0, 0),
@@ -610,12 +607,9 @@ upper_letters = {
             Point(0, 2, True),
             Point(0, 0, True),
             Point(2, 0),
-        ]),
-        Line([
-            Point(2, 0),
             Point(2, 1),
             Point(1, 1),
-        ])
+        ], restrictive_trim_end=True)
     ]),
     'H': Letter([
         Line([
@@ -678,12 +672,12 @@ upper_letters = {
         Line([
             Point(0, 0),
             Point(0, 2),
-            Point(2, 2, True),
-            Point(2, 0),
+            Point(3, 2, True),
+            Point(3, 0),
         ]),
         Line([
-            Point(1, 0),
-            Point(1, 2),
+            Point(1.5, 0),
+            Point(1.5, 2),
         ]),
     ]),
     'N': Letter([
@@ -696,14 +690,11 @@ upper_letters = {
     ]),
     'O': Letter([
         Line([
-            # technically i dont support starting or ending with curves, but technically this is 4 all rounded corners,
-            # so evil hack
-            Point(0, 1),
             Point(0, 2, True),
             Point(2, 2, True),
             Point(2, 0, True),
             Point(0, 0, True),
-            Point(0, 1),
+            Point(0, 2, True),
         ]),
     ]),
     'P': Letter([
@@ -725,7 +716,7 @@ upper_letters = {
         ]),
         Line([
             Point(2, 0),
-            Point(1, 1),
+            Point(0.75, 1),
         ], restrictive_clip_entire_line=True),
     ]),
     'R': Letter([
@@ -780,12 +771,12 @@ upper_letters = {
         Line([
             Point(0, 2),
             Point(0, 0, True),
-            Point(2, 0),
-            Point(2, 2),
+            Point(3, 0),
+            Point(3, 2),
         ]),
         Line([
-            Point(1, 0),
-            Point(1, 2),
+            Point(1.5, 0),
+            Point(1.5, 2),
         ]),
     ]),
     'X': Letter([
@@ -820,13 +811,11 @@ upper_letters = {
     # digits
     '0': Letter([
         Line([
-            # technically i dont support starting or ending with curves, so evil hack
-            Point(0, 1),
             Point(0, 2, True),
             Point(2, 2, True),
             Point(2, 0, True),
             Point(0, 0, True),
-            Point(0, 1),
+            Point(0, 2, True),
         ]),
         Line([
             Point(0, 2),
@@ -929,26 +918,12 @@ upper_letters = {
     # symbols
     '&': Letter([
         Line([
-            Point(2, 0),
-            Point(0.25, 2, True),
-            Point(1.75, 2, True),
+            Point(3, 0),
+            Point(0.25*(3/2), 2, True),
+            Point(1.75*(3/2), 2, True),
             Point(0, 0, True),
-            Point(1, 0, True),
-            Point(2, 1),
+            Point(1.5, 0, True),
+            Point(3, 1),
         ]),
     ]),
-    # '$': Letter([
-    #     Line([
-    #         Point(0, 0),
-    #         Point(2, 0, True),
-    #         Point(2, 1, True),
-    #         Point(0, 1, True),
-    #         Point(0, 2, True),
-    #         Point(2, 2),
-    #     ]),
-    #     Line([
-    #         Point(1, 0),
-    #         Point(1, 2),
-    #     ]),
-    # ]),
 }

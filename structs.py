@@ -1,51 +1,45 @@
 from dataclasses import dataclass
 import math
+from typing import TypeVar
+
+# fontforge uses py 3.10 so ugh
+Self = TypeVar('Self', bound='MathPoint')
 
 
 @dataclass
-class Point:
-    x: float
-    y: float
-    rounded: bool = False
-    exclude_from_clip_box: bool = False
-
-def radians_to_degrees(radians: float) -> float:
-    return radians * (180.0 / math.pi)
-
-@dataclass
-class PixelPoint:
+class MathPoint:
     x: float
     y: float
 
-    def __mul__(self, other: float) -> "PixelPoint":
-        return PixelPoint(self.x * other, self.y * other)
+    def __mul__(self, other: float) -> Self:
+        return self.__class__(self.x * other, self.y * other)
 
     def __truediv__(self, other):
-        return PixelPoint(self.x / other, self.y / other)
+        return self.__class__(self.x / other, self.y / other)
 
-    def __add__(self, other: "PixelPoint | float") -> "PixelPoint":
+    def __add__(self, other: Self | float) -> Self:
         if isinstance(other, float):
-            return PixelPoint(self.x + other, self.y + other)
+            return self.__class__(self.x + other, self.y + other)
         else:
-            return PixelPoint(self.x + other.x, self.y + other.y)
+            return self.__class__(self.x + other.x, self.y + other.y)
 
-    def __sub__(self, other: "PixelPoint | float") -> "PixelPoint":
+    def __sub__(self, other: Self | float) -> Self:
         return self + -other
 
-    def __neg__(self) -> "PixelPoint":
+    def __neg__(self) -> Self:
         return self * -1
 
-    def __imul__(self, other: float) -> "PixelPoint":
+    def __imul__(self, other: float) -> Self:
         self.x *= other
         self.y *= other
         return self
 
-    def __itruediv__(self, other: float) -> "PixelPoint":
+    def __itruediv__(self, other: float) -> Self:
         self.x /= other
         self.y /= other
         return self
 
-    def __iadd__(self, other: "PixelPoint | float") -> "PixelPoint":
+    def __iadd__(self, other: Self | float) -> Self:
         if isinstance(other, float):
             self.x += other
             self.y += other
@@ -54,7 +48,7 @@ class PixelPoint:
             self.y += other.y
         return self
 
-    def __isub__(self, other: "PixelPoint | float") -> "PixelPoint":
+    def __isub__(self, other: Self | float) -> Self:
         if isinstance(other, float):
             self.x -= other
             self.y -= other
@@ -69,17 +63,30 @@ class PixelPoint:
 
     @property
     def length(self) -> float:
-        return(self.x ** 2 + self.y ** 2) ** 0.5
+        return (self.x ** 2 + self.y ** 2) ** 0.5
 
-    def normalize(self) -> "PixelPoint":
+    def normalize(self) -> Self:
         length = self.length
         if length == 0:
-            return PixelPoint(0.0, 0.0)
+            return self.__class__(0.0, 0.0)
         return self / length
 
     def as_tuple(self) -> tuple[float, float]:
         return self.x, self.y
 
+
+@dataclass
+class Point(MathPoint):
+    rounded: bool = False
+    exclude_from_clip_box: bool = False
+
+
+def radians_to_degrees(radians: float) -> float:
+    return radians * (180.0 / math.pi)
+
+
+@dataclass
+class PixelPoint(MathPoint):
     @staticmethod
     def from_point(point: Point) -> "PixelPoint":
         return PixelPoint(point.x, point.y)
@@ -93,7 +100,6 @@ class Line:
     restrictive_trim_end: bool = False
     # trim the entire line to its bounding box ignoring the stroke width
     restrictive_clip_entire_line: bool = False
-
 
 
 @dataclass
