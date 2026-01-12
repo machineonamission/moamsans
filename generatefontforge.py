@@ -25,7 +25,7 @@ for weight, weight_name in [
         xmax=2,
         ymin=-1,
         ymax=3,
-        em_height=1000,
+        em_height=1024,
         x_ratio=0.8,
         stroke_ratio=(weight + 100) / 1000,
     )
@@ -357,12 +357,18 @@ for weight, weight_name in [
 
     if not os.path.exists("Moam Sans"):
         os.makedirs("Moam Sans")
+    formats = [("woff2", "woff2"), ("woff", "woff"), ("otf", "opentype"), ("ttf", "truetype")]
+
+    srcs = []
+    for extension, fmt_name in formats:
+        font.generate(f"MoaM Sans/{font.fontname}.{extension}")
+        srcs.append(f"url(./{font.fontname}.{extension}) format('{fmt_name}')")
     font.generate(f"MoaM Sans/{font.fontname}.otf")
     css.write(f"""@font-face {{
     font-family: '{font.familyname}';
     font-style: normal;
     font-weight: {weight};
-    src: url(./{font.fontname}.otf) format('otf');
+    src: {', '.join(srcs)};
 }}
 
 """)
@@ -375,6 +381,5 @@ for weight, weight_name in [
 
             subprocess.Popen([r"C:\Program Files (x86)\FontForgeBuilds\bin\fontforge.exe", proj_name],
                              start_new_session=True)
-
 
 css.close()
