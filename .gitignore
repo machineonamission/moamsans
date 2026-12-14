@@ -7,3 +7,4 @@
 *.woff
 *.woff2
 Moam Sans/
+__pycache__

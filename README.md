@@ -9,3 +9,8 @@ My custom display font
 - cd into `moamsans`
 - run `[fontforge install location]\bin\ffpython[.exe if on windows] generatefontforge.py`
   - replace the stuff inside the `[]`
+
+eg
+```pwsh
+. "C:\Program Files\FontForgeBuilds\bin\ffpython.exe" .\generatefontforge.py
+```

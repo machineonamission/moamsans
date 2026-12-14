@@ -533,6 +533,16 @@ lower_letters = {
             Point(2.5, 3),
         ]),
     ]),
+     'uni00B2': Letter([
+            Line([
+                Point(1.5, 2),
+                Point(0, 2),
+                Point(0, 3, True),
+                Point(1.5, 3, True),
+                Point(1.5, 4, True),
+                Point(0, 4),
+            ]),
+        ]),
 }
 
 upper_letters = {

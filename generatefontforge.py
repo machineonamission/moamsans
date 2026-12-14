@@ -57,7 +57,7 @@ for weight, weight_name in [
     font.ascent = round(lower_grid.ascent)
     font.descent = round(lower_grid.descent)
 
-    font.encoding = "UnicodeFull"
+    font.encoding = "UnicodeBmp"
 
     circle_constant = (4 / 3) * (math.sqrt(2) - 1)  # for bezier circle approximation
 
@@ -249,8 +249,8 @@ for weight, weight_name in [
     font.os2_weight = weight
     font.copyright = f"""Copyright (c) 2026, Machine on a Mission (https://machineonamission.me),
     with Reserved Font Name {name}."""
-    font.version = "2.3"
-    font.sfntRevision = 2.3
+    font.version = "2.4.0"
+    font.sfntRevision = 2.4
     if weight > 400:
         # bold flags n shit
         font.macstyle = 1 << 0
@@ -379,7 +379,7 @@ for weight, weight_name in [
         if weight == 900:
             import subprocess
 
-            subprocess.Popen([r"C:\Program Files (x86)\FontForgeBuilds\bin\fontforge.exe", proj_name],
+            subprocess.Popen([r"C:\Program Files\FontForgeBuilds\run_fontforge.exe", proj_name],
                              start_new_session=True)
 
 css.close()
